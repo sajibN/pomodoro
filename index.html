@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow — Pomodoro • Clean</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🎯 FocusFlow</div>
+    <div class="nav-actions">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#timer-section">Timer</a>
+        <a href="#task">Tasks</a>
+        <a href="#sessionHistory">History</a>
+        <a href="#help">How to</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- LEFT: Timer -->
+      <section class="card timer-large" id="timer-section">
+        <h3 style="margin:0 0 0.5rem 0">Pomodoro Timer</h3>
+        <div class="timer-display" id="timer">25:00</div>
+
+        <div class="modes" role="tablist" aria-label="Timer modes">
+          <button class="mode-btn" data-mode="pomodoro">Pomodoro</button>
+          <button class="mode-btn" data-mode="short">Short Break</button>
+          <button class="mode-btn" data-mode="long">Long Break</button>
+        </div>
+
+        <div class="controls" style="margin-top:1rem">
+          <button id="start-pause-btn" class="btn btn-start">▶ Start</button>
+          <button id="stop-btn" class="btn btn-stop">■ Stop</button>
+          <button id="reset-btn" class="btn btn-reset">⟲ Reset</button>
+        </div>
+
+        <p class="hint">Selected task must be chosen before starting. When a Pomodoro completes (or you press Stop) only that task is removed.</p>
+
+        <div style="display:flex;gap:1rem;align-items:center;justify-content:center;margin-top:1rem">
+          <div style="text-align:center"><div style="font-weight:800;font-size:1.1rem" id="session-count">0</div><div class="hint">Sessions</div></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Tasks + Settings -->
+      <aside class="sidebar">
+        <div class="card section">
+          <h4>Tasks</h4>
+          <div class="task-input-row">
+            <input id="task-input" placeholder="Add task (e.g. Read Chapter)" aria-label="New task" />
+            <button id="add-task-btn">Add</button>
+          </div>
+
+          <ul id="task-list"></ul>
+          <p class="hint">Click the task text to select it for the Pomodoro. Selected task is highlighted.</p>
+        </div>
+
+        <div class="card section">
+          <h4>Timer Settings</h4>
+          <div class="settings-row">
+            <input id="pomodoro-input" type="number" min="1" value="25" aria-label="pomodoro minutes" />
+            <input id="short-input" type="number" min="1" value="5" aria-label="short break minutes" />
+            <input id="long-input" type="number" min="1" value="15" aria-label="long break minutes" />
+          </div>
+          <button id="save-settings" class="save-settings">Save Settings</button>
+        </div>
+
+        <div class="card section">
+          <h4>Daily Goal</h4>
+          <input id="goal-input" type="number" value="8" min="1" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #eef3f7" />
+          <div style="margin-top:0.6rem" class="progress"><i></i></div>
+        </div>
+
+        <div class="card section">
+          <h4>Session History</h4>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Help / Instructions -->
+    <div id="help" class="card" style="margin-top:1rem">
+      <h3>How to use FocusFlow</h3>
+      <ol style="margin-top:0.6rem;line-height:1.6">
+        <li><strong>Add tasks first</strong> — Use the box on the right to add tasks (e.g. "Bangla homework").</li>
+        <li><strong>Select a task</strong> — Click the task text to mark it active (it will be highlighted).</li>
+        <li><strong>Start the Pomodoro</strong> — Press <span class="kbd">Start</span>. The timer will count down for the selected task.</li>
+        <li><strong>Complete or Stop</strong> — When the timer finishes or you press <span class="kbd">Stop</span>, only the active task is removed from the list and a session is logged.</li>
+        <li>If you haven't selected a task, the app will auto-select the first incomplete task when you start.</li>
+        <li>Use <strong>Timer Settings</strong> to change durations and <strong>Daily Goal</strong> to track progress.</li>
+      </ol>
+
+      <p class="hint">Tip: On mobile tap the ☰ icon to open the menu. The app is fully responsive.</p>
+    </div>
+
+    <footer>
+      © 2025 FocusFlow — Sajib Kumar Paul. Built for focus.
+    </footer>
+  </main>
+
+  <!-- Minimal UI helpers (menu toggle & settings panel) -->
+  <script>
+    document.getElementById('menuToggle')?.addEventListener('click', function(){
+      const links = document.getElementById('navLinks');
+      const exp = this.getAttribute('aria-expanded') === 'true';
+      links.style.display = exp ? 'none' : 'flex';
+      this.setAttribute('aria-expanded', (!exp).toString());
+    });
+  </script>
+
+  <!-- App logic (replace with your script.js) -->
+  <script src="script.js"></script>
+</body>
+</html>
